@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+PACKAGE="smartthingsedgebridge"
+PACKAGE_ROOT="/var/packages/$PACKAGE"
+TARGET="${SYNOPKG_PKGDEST:-$PACKAGE_ROOT/target}"
+VAR="${SYNOPKG_PKGVAR:-$PACKAGE_ROOT/var}"
+
+mkdir -p "$VAR"
+if [ ! -f "$VAR/edgebridge.cfg" ]; then
+    cp "$TARGET/share/edgebridge.cfg" "$VAR/edgebridge.cfg"
+fi
+
+chmod 700 "$VAR"
+chmod 600 "$VAR/edgebridge.cfg"
+exit 0

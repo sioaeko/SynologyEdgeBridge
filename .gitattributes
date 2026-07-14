@@ -1,0 +1,9 @@
+* text=auto
+
+*.sh text eol=lf
+*.py text eol=lf
+packaging/scripts/* text eol=lf
+packaging/package/bin/* text eol=lf
+
+*.png binary
+*.spk binary

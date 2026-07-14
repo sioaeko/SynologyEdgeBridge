@@ -1,0 +1,14 @@
+[Unit]
+Description=SmartThings Edge Bridge for Synology DSM
+
+[Service]
+Type=simple
+WorkingDirectory=/var/packages/smartthingsedgebridge/var
+ExecStart=/var/packages/smartthingsedgebridge/target/bin/run-edgebridge
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+UMask=0077
+
+[Install]
+WantedBy=default.target

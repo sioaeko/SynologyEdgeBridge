@@ -1,0 +1,42 @@
+#!/bin/sh
+
+PACKAGE="smartthingsedgebridge"
+ROOT="/var/packages/$PACKAGE"
+TARGET="$ROOT/target"
+VAR="$ROOT/var"
+
+find_python() {
+    for candidate in \
+        /var/packages/Python3.9/target/usr/local/bin/python3.9 \
+        /var/packages/Python3.9/target/usr/bin/python3.9 \
+        /var/packages/Python3.9/target/bin/python3.9 \
+        /var/packages/Python3.9/target/usr/local/bin/python3 \
+        /var/packages/Python3/target/usr/local/bin/python3 \
+        /var/packages/Python3/target/bin/python3 \
+        /usr/local/bin/python3.9 \
+        /usr/bin/python3.9 \
+        /usr/local/bin/python3 \
+        /usr/bin/python3
+    do
+        if [ -x "$candidate" ]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    command -v python3.9 2>/dev/null || command -v python3 2>/dev/null
+}
+
+PYTHON="$(find_python)"
+if [ -z "$PYTHON" ]; then
+    echo "Python 3 runtime was not found" >&2
+    exit 127
+fi
+
+mkdir -p "$VAR"
+cd "$VAR" || exit 1
+exec "$PYTHON" "$TARGET/app/server.py" \
+    --config "$VAR/edgebridge.cfg" \
+    --state-dir "$VAR" \
+    --static-dir "$TARGET/app/static" \
+    --log-file "$VAR/edgebridge.log" \
+    --pid-file "$VAR/edgebridge.pid"

@@ -1,0 +1,14 @@
+{
+  ".url": {
+    "com.smartthings.edgebridge.dashboard": {
+      "type": "url",
+      "title": "SmartThings Edge Bridge",
+      "desc": "상태 대시보드 · Status dashboard",
+      "icon": "images/icon-{0}.png",
+      "protocol": "http",
+      "port": "8088",
+      "url": "/",
+      "allUsers": false
+    }
+  }
+}

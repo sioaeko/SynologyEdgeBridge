@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0e">
+  <title>SmartThings Edge Bridge</title>
+  <link rel="icon" href="/assets/icon.png?v=105" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="/assets/icon.png?v=105">
+  <script src="/assets/theme.js?v=105"></script>
+  <link rel="stylesheet" href="/assets/app.css?v=105">
+  <script src="/assets/app.js?v=105" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m6.6 12.4 3.3 3.3 7.5-7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-device" viewBox="0 0 24 24">
+        <rect x="4.2" y="4.2" width="15.6" height="15.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M20.2 3.4v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M12 7.6V12l3.1 1.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="7" height="7" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="13" y="4" width="7" height="7" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="4" y="13" width="7" height="7" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <rect x="13" y="13" width="7" height="7" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="M7.5 16.5l9-9M9.6 7.5h6.9v6.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-hub" viewBox="0 0 24 24">
+        <path d="M4.4 11.2 12 4.6l7.6 6.6M6.4 10.2V19h11.2v-8.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3.2 18.8 6v5.1c0 4.4-2.9 7.4-6.8 8.9-3.9-1.5-6.8-4.5-6.8-8.9V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="m9.1 11.8 2 2 3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8.6" y="8.6" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M15.4 5.5V7.2M5.5 15.4H7.2M4.4 12V7.4a3 3 0 0 1 3-3H12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M19.6 14.2A7.8 7.8 0 0 1 9.8 4.4a8.2 8.2 0 1 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M3.8 12h16.4M12 3.8c2.5 2.3 3.8 5 3.8 8.2s-1.3 5.9-3.8 8.2c-2.5-2.3-3.8-5-3.8-8.2s1.3-5.9 3.8-8.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+
+  <header id="appbar" class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-brand" href="/" aria-label="SmartThings Edge Bridge">
+        <img src="/assets/icon.png?v=105" width="30" height="30" alt="">
+        <strong>Edge Bridge</strong>
+      </a>
+      <div class="appbar-actions">
+        <span class="updated-at" data-updated-at data-i18n="checking">연결 확인 중</span>
+        <button class="icon-button" type="button" data-action="language" aria-label="언어 변경" title="언어 변경">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-globe"/></svg>
+        </button>
+        <button class="icon-button" type="button" data-action="theme" aria-label="다크 모드로 전환" title="다크 모드로 전환">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-button" type="button" data-action="refresh" aria-label="지금 새로고침" title="지금 새로고침">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- One UI viewing area: 넓은 여백 속 가운데 정렬 제목, 터치 요소는
+         확장형 앱바 하단의 액션 줄에만 둔다. 스크롤하면 앱바가 좁은 형태로
+         줄어들고 액션 버튼이 상단으로 돌아간다. -->
+    <section id="hero" class="hero reveal reveal-1" aria-label="SmartThings Edge Bridge">
+      <div class="hero-titles">
+        <h1 id="hero-title">SmartThings Edge Bridge</h1>
+        <p class="hero-subtitle">
+          <span id="status-dot" class="status-dot pending" aria-hidden="true"></span>
+          <span id="status-label" data-i18n="statusChecking">서비스 확인 중</span>
+        </p>
+      </div>
+      <div class="hero-actions">
+        <span class="updated-at" data-updated-at data-i18n="checking">연결 확인 중</span>
+        <button class="icon-button" type="button" data-action="language" aria-label="언어 변경" title="언어 변경">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-globe"/></svg>
+        </button>
+        <button class="icon-button" type="button" data-action="theme" aria-label="다크 모드로 전환" title="다크 모드로 전환">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-button" type="button" data-action="refresh" aria-label="지금 새로고침" title="지금 새로고침">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="card hero-card reveal reveal-2" aria-labelledby="status-title">
+      <div class="hero-main">
+        <div id="hero-icon" class="hero-badge pending" aria-hidden="true">
+          <svg width="30" height="30"><use href="#i-check"/></svg>
+        </div>
+        <div class="hero-copy">
+          <h2 id="status-title" data-i18n="heroChecking">브리지 상태를 확인하고 있습니다</h2>
+          <p id="status-summary" data-i18n="heroCheckingSummary">상태 API에서 최신 정보를 불러오고 있습니다.</p>
+        </div>
+      </div>
+      <div class="hero-endpoint">
+        <div class="endpoint-copy">
+          <span class="endpoint-label" data-i18n="endpointLabel">AEB 수동 주소 · http:// 제외</span>
+          <strong id="endpoint-value">—</strong>
+        </div>
+        <button id="copy-endpoint" class="pill-button" type="button">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span data-i18n="copy">복사</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="reveal reveal-3" aria-labelledby="summary-title">
+      <div class="section-header">
+        <h3 id="summary-title" data-i18n="summary">요약</h3>
+      </div>
+      <div class="metric-grid">
+        <article class="card metric">
+          <div class="metric-top">
+            <span class="metric-badge"><svg width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <span data-i18n="uptime">가동 시간</span>
+          </div>
+          <strong id="metric-uptime">—</strong>
+          <small id="metric-started" data-i18n="startedChecking">시작 시각 확인 중</small>
+        </article>
+        <article class="card metric">
+          <div class="metric-top">
+            <span class="metric-badge"><svg width="18" height="18" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <span data-i18n="aebPing">AEB Ping</span>
+          </div>
+          <strong id="metric-aeb-ping">—</strong>
+          <small data-i18n="aebPingDesc">ThinQ Bridge 연결 확인 요청</small>
+        </article>
+        <article class="card metric">
+          <div class="metric-top">
+            <span class="metric-badge"><svg width="18" height="18" aria-hidden="true"><use href="#i-send"/></svg></span>
+            <span data-i18n="aebForward">AEB 외부 전달</span>
+          </div>
+          <strong id="metric-forwarded">—</strong>
+          <small id="metric-forward-errors" data-i18n="failedBlockedEmpty">실패 — · 차단 —</small>
+        </article>
+        <article class="card metric">
+          <div class="metric-top">
+            <span class="metric-badge"><svg width="18" height="18" aria-hidden="true"><use href="#i-hub"/></svg></span>
+            <span data-i18n="hubForward">Hub 전달</span>
+          </div>
+          <strong id="metric-hub">—</strong>
+          <small id="metric-hub-errors" data-i18n="failedEmpty">실패 —</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal reveal-4" aria-labelledby="registrations-title">
+      <div class="section-header">
+        <h3 id="registrations-title" data-i18n="registrations">LAN 콜백 등록</h3>
+        <span id="registration-count" class="count-badge">0</span>
+      </div>
+      <div id="device-grid" class="device-grid">
+        <div class="card device-empty" data-i18n="loading">상태를 불러오는 중입니다.</div>
+      </div>
+      <p class="privacy-note" data-i18n="privacyNote">ThinQ 기기 수가 아닙니다. /api/register를 사용하는 LAN 콜백만 표시되므로 ThinQ Bridge 사용 중 0대여도 정상입니다. 주소와 Edge ID는 일부 마스킹됩니다.</p>
+    </section>
+
+    <div class="columns reveal reveal-5">
+      <section class="card panel" aria-labelledby="activity-title">
+        <div class="panel-header">
+          <h3 id="activity-title" data-i18n="history">기록</h3>
+        </div>
+        <ol id="event-list" class="event-list">
+          <li class="event-placeholder" data-i18n="waitingEvents">새 이벤트를 기다리는 중입니다.</li>
+        </ol>
+      </section>
+
+      <section class="card panel" aria-labelledby="details-title">
+        <div class="panel-header">
+          <h3 id="details-title" data-i18n="runtime">실행 환경</h3>
+        </div>
+        <ul class="detail-list">
+          <li><span data-i18n="dNas">NAS</span><strong id="detail-hostname">—</strong></li>
+          <li><span data-i18n="dListen">수신 주소</span><strong id="detail-listen">—</strong></li>
+          <li><span data-i18n="dClients">허용 클라이언트</span><strong id="detail-networks">—</strong></li>
+          <li><span data-i18n="dAebCompat">AEB 수동 호환</span><strong id="detail-aeb">—</strong></li>
+          <li><span data-i18n="dAebPolicy">AEB 정책</span><strong id="detail-aeb-policy">—</strong></li>
+          <li><span data-i18n="dPat">SmartThings PAT (선택)</span><strong id="detail-token">—</strong></li>
+          <li><span data-i18n="dStorage">영속 저장소</span><strong id="detail-storage">—</strong></li>
+          <li><span data-i18n="dVersion">패키지 / Upstream</span><strong id="detail-version">—</strong></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card security-note reveal reveal-6">
+      <span class="security-icon" aria-hidden="true">
+        <svg width="20" height="20"><use href="#i-shield"/></svg>
+      </span>
+      <div>
+        <strong data-i18n="security">LAN 전용 서비스</strong>
+        <p data-i18n="securityBody">공유기에서 TCP 8088을 인터넷으로 포트 포워딩하지 마세요. 원격 접속은 VPN을 사용하고, DSM 방화벽에서 Hub와 필요한 IoT 장치만 허용하는 구성이 안전합니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SmartThings Edge Bridge for Synology DSM</span>
+    <a href="https://github.com/toddaustin07/edgebridge" target="_blank" rel="noreferrer" data-i18n="footerUpstream">Upstream 프로젝트</a>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

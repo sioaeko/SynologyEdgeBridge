@@ -1,0 +1,6 @@
+{
+  "systemd-user-unit": {},
+  "port-config": {
+    "protocol-file": "port_conf/smartthingsedgebridge.sc"
+  }
+}

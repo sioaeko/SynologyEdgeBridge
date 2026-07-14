@@ -1,0 +1,120 @@
+#!/bin/sh
+
+PACKAGE="smartthingsedgebridge"
+PACKAGE_ROOT="/var/packages/$PACKAGE"
+TARGET="${SYNOPKG_PKGDEST:-$PACKAGE_ROOT/target}"
+VAR="${SYNOPKG_PKGVAR:-$PACKAGE_ROOT/var}"
+PID_FILE="$VAR/edgebridge.pid"
+UNIT="pkguser-smartthingsedgebridge.service"
+
+is_running() {
+    [ -f "$PID_FILE" ] || return 1
+    PID="$(cat "$PID_FILE" 2>/dev/null)"
+    [ -n "$PID" ] || return 1
+    kill -0 "$PID" 2>/dev/null
+}
+
+wait_for_start() {
+    count=0
+    while [ "$count" -lt 40 ]; do
+        if is_running; then
+            return 0
+        fi
+        sleep 1
+        count=$((count + 1))
+    done
+    return 1
+}
+
+wait_for_stop() {
+    count=0
+    while [ "$count" -lt 20 ]; do
+        if ! is_running; then
+            rm -f "$PID_FILE"
+            return 0
+        fi
+        sleep 1
+        count=$((count + 1))
+    done
+    return 1
+}
+
+start_service() {
+    if is_running; then
+        return 0
+    fi
+    rm -f "$PID_FILE"
+    if command -v synosystemctl >/dev/null 2>&1; then
+        synosystemctl start "$UNIT" >/dev/null 2>&1 || return 1
+    else
+        mkdir -p "$VAR"
+        cd "$VAR" || return 1
+        nohup "$TARGET/bin/run-edgebridge" >> "$VAR/launcher.log" 2>&1 &
+    fi
+    wait_for_start
+}
+
+stop_service() {
+    if ! is_running; then
+        rm -f "$PID_FILE"
+        return 0
+    fi
+    PID="$(cat "$PID_FILE" 2>/dev/null)"
+    if command -v synosystemctl >/dev/null 2>&1; then
+        synosystemctl stop "$UNIT" >/dev/null 2>&1 || return 1
+    else
+        kill -TERM "$PID" 2>/dev/null || true
+    fi
+    if wait_for_stop; then
+        return 0
+    fi
+    if command -v synosystemctl >/dev/null 2>&1; then
+        return 1
+    fi
+    kill -KILL "$PID" 2>/dev/null || true
+    rm -f "$PID_FILE"
+    return 0
+}
+
+case "$1" in
+    prestart|prestop)
+        exit 0
+        ;;
+    start)
+        if start_service; then
+            echo "SmartThings Edge Bridge started" > "${SYNOPKG_TEMP_LOGFILE:-/dev/null}"
+            exit 0
+        fi
+        echo "SmartThings Edge Bridge failed to start; check $VAR/edgebridge.log and /var/log/packages/$PACKAGE.log" > "${SYNOPKG_TEMP_LOGFILE:-/dev/stderr}"
+        exit 1
+        ;;
+    stop)
+        stop_service
+        exit $?
+        ;;
+    restart)
+        stop_service && start_service
+        exit $?
+        ;;
+    status)
+        if is_running; then
+            exit 0
+        fi
+        if [ -f "$PID_FILE" ]; then
+            exit 1
+        fi
+        exit 3
+        ;;
+    log)
+        echo "log_file=$VAR/edgebridge.log"
+        exit 0
+        ;;
+    killall)
+        stop_service
+        exit $?
+        ;;
+    *)
+        echo "Usage: $0 {prestart|prestop|start|stop|restart|status|log|killall}" >&2
+        exit 2
+        ;;
+esac

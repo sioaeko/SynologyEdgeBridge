@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.playwright-cli/
+.build/
+output/icon-qa.png
+output/playwright/dashboard-top.png
+output/playwright/dashboard-viewport.png
+output/playwright/server.log
+output/playwright/server.pid
+output/playwright/state/
+dist/smartthingsedgebridge-1.1.0-10[1-4]-noarch.spk
